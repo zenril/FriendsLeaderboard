@@ -92,6 +92,8 @@ void RenderPositionCustomization(){
 
     if(UI::Button("Reset to default")){
         allFriendsToGet = {};
+        allFriendsName = {};
+        allFriendsHidden = {};
         allFriendsToGetStringSave = "";
         nbSizePositionToGetArray = 0;
     }
@@ -100,9 +102,31 @@ void RenderPositionCustomization(){
         ForceRefresh();
     }
 
+    //settings saved by older versions have no hidden flags: pad with visible
+    while(int(allFriendsHidden.Length) < nbSizePositionToGetArray){
+        allFriendsHidden.InsertLast(false);
+    }
+
     for(int i = 0; i < nbSizePositionToGetArray; i++){
         string tmp = UI::InputText("Friend " + (i+1) + " Account ID", allFriendsToGet[i]);
         string tmp2 = UI::InputText("Friend " + (i+1) + " Name", allFriendsName[i]);
+        UI::SameLine();
+        //widgets in a loop need a unique id, hidden behind ##
+        bool hiddenTmp = UI::Checkbox("Hide##friend" + i, allFriendsHidden[i]);
+        if(hiddenTmp != allFriendsHidden[i]){
+            allFriendsHidden[i] = hiddenTmp;
+            OnSettingsChanged();
+        }
+        UI::SameLine();
+        if(UI::Button(Icons::Trash + " Remove##friend" + i)){
+            allFriendsToGet.RemoveAt(i);
+            allFriendsName.RemoveAt(i);
+            allFriendsHidden.RemoveAt(i);
+            nbSizePositionToGetArray--;
+            OnSettingsChanged();
+            i--;
+            continue;
+        }
         if(tmp != allFriendsToGet[i]){
             allFriendsToGet[i] = tmp;
             OnSettingsChanged();
@@ -118,14 +142,7 @@ void RenderPositionCustomization(){
         nbSizePositionToGetArray++;
         allFriendsToGet.InsertLast("");
         allFriendsName.InsertLast("");
+        allFriendsHidden.InsertLast(false);
         OnSettingsChanged();
-    }
-    if(UI::Button("- : Remove a friend")){
-        if(nbSizePositionToGetArray > 1){
-            nbSizePositionToGetArray--;
-            allFriendsToGet.RemoveAt(nbSizePositionToGetArray);
-            allFriendsName.RemoveAt(nbSizePositionToGetArray);
-            OnSettingsChanged();
-        }
     }
 }

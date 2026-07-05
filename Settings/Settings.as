@@ -44,6 +44,10 @@ string allFriendsNameStringSave = "";
 // unsaved counterpart allFriendsName is in the data file;
 
 [Setting hidden]
+string allFriendsHiddenStringSave = "";
+// unsaved counterpart allFriendsHidden is in the data file;
+
+[Setting hidden]
 bool showTimeDifference = true;
 
 [Setting hidden]

@@ -30,8 +30,17 @@ void OnSettingsSave(Settings::Section& section){
             allFriendsNameStringSave += ",";
         }
     }
+    allFriendsHiddenStringSave = "";
+    for(int i = 0; i < nbSizePositionToGetArray; i++){
+        //guard the index so a desynced array can't crash the save and lose the friend list
+        allFriendsHiddenStringSave += (i < int(allFriendsHidden.Length) && allFriendsHidden[i]) ? "1" : "0";
+        if(i < nbSizePositionToGetArray - 1){
+            allFriendsHiddenStringSave += ",";
+        }
+    }
     section.SetString("allFriendsToGetStringSave", allFriendsToGetStringSave);
     section.SetString("allFriendsNameStringSave", allFriendsNameStringSave);
+    section.SetString("allFriendsHiddenStringSave", allFriendsHiddenStringSave);
 }
 
 void OnSettingsLoad(Settings::Section& section){
@@ -45,6 +54,12 @@ void OnSettingsLoad(Settings::Section& section){
 		while (allFriendsToGet.Length > allFriendsName.Length){
 			allFriendsName.InsertLast("");
 		}
+        //flags saved by older versions may be missing or shorter than the friend list: default to visible
+        allFriendsHidden = {};
+        array<string> hiddenFlags = allFriendsHiddenStringSave.Split(",");
+        for(uint i = 0; i < allFriendsToGet.Length; i++){
+            allFriendsHidden.InsertLast(i < hiddenFlags.Length && hiddenFlags[i] == "1");
+        }
     }else{
         allFriendsToGetStringSave = "";
         allFriendsNameStringSave = "";

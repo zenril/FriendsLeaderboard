@@ -59,6 +59,7 @@ bool refreshPosition = false;
 //also a setting, but can't be saved, allFriendsToGetStringSave is the saved counterpart
 array<string> allFriendsToGet = {};
 array<string> allFriendsName  = {};
+array<bool> allFriendsHidden  = {};
 
 
 array<LeaderboardEntry@> leaderboardArray;

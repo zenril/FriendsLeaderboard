@@ -107,6 +107,9 @@ void FriendsEntryCoroutine(){
         if(allFriendsToGet[i] == ""){
             continue;
         }
+        if(i < allFriendsHidden.Length && allFriendsHidden[i]){
+            continue;
+        }
         if(friendsList != ""){
             friendsList += ",";
         }
