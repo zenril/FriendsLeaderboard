@@ -100,7 +100,19 @@ class Integer{
 }
 
 void FriendsEntryCoroutine(){
-    array<LeaderboardEntry@> entries = GetFriendsEntry(allFriendsToGetStringSave);
+    // build the id list from the live settings array; allFriendsToGetStringSave is
+    // only rebuilt on settings save, so newly entered ids would be ignored until reload
+    string friendsList = "";
+    for(uint i = 0; i < allFriendsToGet.Length; i++){
+        if(allFriendsToGet[i] == ""){
+            continue;
+        }
+        if(friendsList != ""){
+            friendsList += ",";
+        }
+        friendsList += allFriendsToGet[i];
+    }
+    array<LeaderboardEntry@> entries = GetFriendsEntry(friendsList);
     for(uint i = 0; i< entries.Length; i++){
         if(entries[i] !is null && entries[i].isValid()){
             leaderboardArrayTmp.InsertLast(entries[i]);
